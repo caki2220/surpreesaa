@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Terminal do Amor</title>
+  <style>
+    body {
+      background-color: #000;
+      color: #00ff88;
+      font-family: 'Courier New', monospace;
+      padding: 20px;
+      font-size: 12px;
+    }
+
+    .terminal {
+      white-space: pre-wrap;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 10px;
+      background-color: #00ff88;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal" id="terminal"></div><div class="cursor" id="cursor"></div>
+
+  <script>
+    const terminal = document.getElementById("terminal");
+
+    const mensagens = [
+      "Ei meu bem, você abriu mesmo né kk...",
+      "Bom, já que você abriu, eu tenho uma surpresinha pra você, meu amor.",
+      "Espero que você goste e sinta o tanto que eu te amo..."
+    ];
+
+    const asciiCoraçao = `
+             |
+              ||
+          --\\ \\||
+           --\\ \\||
+            --\\ \\||
+             --\\ \\|
+              --\\ \\
+                 \\ \\
+                  \\ \\
+                   \\ \\
+                  MMMMMMMMM                         MMMMMMMMM
+              MMMMMMMMMMMMMMMMMM               MMMMMMMMMMMMMMMMMM
+           MMMMMMMXXXXXXXXXXMMMMMMM         MMMMMMMXXXXXXXXXXMMMMMMM
+        MMMMMMXXXXXXXXXXXXXXXXXMMMMMM     MMMMMMXXXXXX:::::XXXXXXMMMMMM
+       MMMMMXXXXXXXX::::::::XXXXXXMMMM   MMMMXXXXXX:::::::::::XXXXXMMMMM
+      MMMMXXXXXXX:::::::::::::::XXXXMMM MMMXXXX::::::::::::::::::XXXXMMMM
+     MMMMXXXXXX::::::::::::::::::::XXXMMMXXX:::::::::::.....:::::::XXXMMMM
+     MMMXXXXX::::::::::::::::::::::::XXXXX:::::::::...........::::::XXXMMM
+    MMMXXXXX:::::::::::.......:::::::::X::::::::......    ......::::XXXXMMM
+    MMMXXXX:::::::::..............:::::::::::.......         ....::::XXXMMM
+    MMMXXXX::::::::..................:::::.......             ...::::XXXMMM
+    MMMXXXX:::::::.....................:............         ....::::XXXMMM
+    MMMXXXX:::::::....................................       ....::::XXXMMM
+    MMMXXXX:::::::......................................    .....::::XXXMMM
+    MMMXXXXX::::::....................................... ......::::XXXXMMM
+    MMMMXXXX:::::::.............................................::::XXXMMMM
+     MMMXXXX::::::::............................................::::XXXMMM
+     MMMMXXXX::::::::..........................................::::XXXMMMM
+      MMMXXXX::::::::::.......................................:::::XXXMMM
+      MMMMXXXX:::::::::::...................................::::::XXXMMMM
+       MMMXXXXX::::::::::::..............................::::::::XXXXMMM
+       MMMMXXXXX:::::::::::::.........................::::::::::XXXXMMMM
+        MMMMXXXXX:::::::::::::::...................::::::::::::XXXXMMMM
+         MMMMXXXXX:::::::::::::::::.............::::::::::::::XXXXMMMM
+          MMMMXXXXXX::::::::::::::::::.......::::::::::::::XXXXXXMMMM
+           MMMMXXXXXXXX::::::::::::::::...::::::::::::::XXXXXXXXMMMM
+             MMMMXXXXXXXXX::::::::::::::::::::::\\::::XXXXXXXXXMMMM
+               MMMMMXXXXXXXXXX:::::::::::::::::\\ \\XXXXXXXXXMMMMM
+                  MMMMMMXXXXXXXXXXX:::::::::XXXX\\ \\XXXXMMMMMM
+                      MMMMMMXXXXXXXXXXX:XXXXXXXXX\\ \\MMMMM
+                          MMMMMMXXXXXXXXXXXXXXXMMM\\ \\
+                              MMMMMMXXXXXXXMMMMMM  \\ \\
+                                  MMMMMXMMMMM       \\ \\
+                                     MMMMM           \\ \\   \\
+                                      MMM             \\ \\ \\\\
+                                       M             \\\\\\\\\\\\\\
+                                                       \\\\\\\\
+                                                         \\\\\\
+                                                           \\
+`;
+
+    const mensagemFinal = "\n\nE mesmo que as palavras não sejam suficientes... que esse coração mostre um pouquinho do tamanho do meu amor por você.\n\n❤️ Te amo pra sempre. ❤️";
+
+    let currentMessage = 0;
+    let currentChar = 0;
+    let erasing = false;
+
+    function typeNextChar() {
+      if (currentMessage < mensagens.length) {
+        const mensagem = mensagens[currentMessage];
+        if (!erasing) {
+          if (currentChar < mensagem.length) {
+            terminal.textContent += mensagem[currentChar++];
+            setTimeout(typeNextChar, 50);
+          } else {
+            setTimeout(() => { erasing = true; typeNextChar(); }, 1000);
+          }
+        } else {
+          if (currentChar > 0) {
+            terminal.textContent = terminal.textContent.slice(0, -1);
+            currentChar--;
+            setTimeout(typeNextChar, 30);
+          } else {
+            erasing = false;
+            currentMessage++;
+            setTimeout(typeNextChar, 400);
+          }
+        }
+      } else {
+        showCoraçao();
+      }
+    }
+
+    function showCoraçao() {
+      let i = 0;
+      function typeHeart() {
+        if (i < asciiCoraçao.length) {
+          terminal.textContent += asciiCoraçao[i++];
+          setTimeout(typeHeart, 1);
+        } else {
+          setTimeout(showMensagemFinal, 1000);
+        }
+      }
+      typeHeart();
+    }
+
+    function showMensagemFinal() {
+      let i = 0;
+      function typeFinalMsg() {
+        if (i < mensagemFinal.length) {
+          terminal.textContent += mensagemFinal[i++];
+          setTimeout(typeFinalMsg, 30);
+        }
+      }
+      typeFinalMsg();
+    }
+
+    typeNextChar();
+  </script>
+</body>
+</html>
